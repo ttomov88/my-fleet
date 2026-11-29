@@ -445,6 +445,7 @@ input:checked + .slider { background: var(--green); }
 input:checked + .slider:before { transform: translateX(20px); }
 input:disabled + .slider { opacity: 0.6; }
 
+.app-version { text-align: center; color: var(--text-3); font-size: 13px; margin: 4px 0 18px; font-variant-numeric: tabular-nums; }
 .restore-list { max-height: 55vh; overflow-y: auto; }
 .restore-item:disabled { cursor: default; }
 .restore-item:disabled .row-title::after { content: " · now"; color: var(--text-2); font-weight: 500; }

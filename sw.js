@@ -1,9 +1,9 @@
 // Bump CACHE_NAME whenever icons, manifest.json or vendor/ change: those are served cache-first.
 // The app's own code (index.html, css/, js/) opens from the phone's copy and updates in the
 // background, so a new version shows on the next start.
-const CACHE_NAME = "fleet-log-v18";
+const CACHE_NAME = "fleet-log-v19";
 // The app itself: these must download for a new version to install.
-const CORE = ["./", "./index.html", "./css/app.css?v=18", "./js/i18n.js?v=18", "./js/app.js?v=18", "./manifest.json", "./vendor/supabase.js"];
+const CORE = ["./", "./index.html", "./css/app.css?v=19", "./js/i18n.js?v=19", "./js/app.js?v=19", "./manifest.json", "./vendor/supabase.js"];
 // Nice to have offline. A missing or misplaced icon must never block an app update.
 const OPTIONAL = [
   "./icons/icon-192.png",

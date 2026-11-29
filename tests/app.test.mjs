@@ -462,5 +462,14 @@ console.log("Reminder windows per kind of event");
   const vals = [...W.document.querySelectorAll("#main .row-value")].map(e => e.className);
   ok(vals[0].includes("v-amber") && vals[1].includes("v-green"), "20 days away: maintenance is due soon (30), insurance not yet (14)");
 }
+
+console.log("Version in Settings");
+{
+  const Vp = phone(null, { lang: "bg" });
+  await wait(20);
+  await login(Vp, "new@x.com", "longenough"); await wait(50);
+  $(Vp, "settingsBtn").click(); await wait(20);
+  ok(/^Версия .+ · \d{2}\.\d{2}\.\d{4}$/.test($(Vp, "appVersion").textContent), "Settings shows the version and release date", $(Vp, "appVersion").textContent);
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -1409,7 +1409,16 @@ document.getElementById("resetForm").onsubmit = async (e) => {
 
 /* ---------------- Settings page ---------------- */
 const notifToggle = document.getElementById("notifToggle");
+// The version actually running: the number on the loaded app file (raised with every release)
+// and the release date, so it's easy to see whether the phone has updated.
+function appVersion() {
+  const s = document.querySelector('script[src*="js/app.js"]');
+  const m = s && s.getAttribute("src").match(/[?&]v=(\d+)/);
+  return m ? m[1] : "?";
+}
 function refreshSettingsPage() {
+  const build = document.documentElement.dataset.build || "";
+  document.getElementById("appVersion").textContent = t("version", { v: appVersion(), date: build ? numericDate(build) : "" });
   notifToggle.checked = !!state.settings.notifications;
   document.querySelectorAll(".lead-select").forEach(sel => { sel.value = String(soonDays(sel.dataset.cat)); });
   updateAccountInfo();
