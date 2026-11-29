@@ -1,5 +1,6 @@
 // Bump CACHE_NAME whenever icons, manifest.json or vendor/ change: those are served cache-first.
-// The app's own code (index.html, css/, js/) is network-first, so updates show up right away.
+// The app's own code (index.html, css/, js/) opens from the phone's copy and updates in the
+// background, so a new version shows on the next start.
 const CACHE_NAME = "fleet-log-v18";
 // The app itself: these must download for a new version to install.
 const CORE = ["./", "./index.html", "./css/app.css?v=18", "./js/i18n.js?v=18", "./js/app.js?v=18", "./manifest.json", "./vendor/supabase.js"];
@@ -45,20 +46,20 @@ self.addEventListener("fetch", (event) => {
   const isAppCode = isPage || /\/(css|js)\/[^/]+$/.test(new URL(event.request.url).pathname);
 
   if (isAppCode) {
-    // Network-first for the app's own code so updates show up immediately; the cached copy is
-    // only used offline (pages fall back to index.html if this exact URL was never cached).
+    // Open instantly from the phone's copy and fetch the newest version in the background; an
+    // update shows on the next start. Without a copy (first visit) it comes from the network.
+    // no-cache: the background fetch always asks the server whether the file changed.
+    const update = fetch(event.request, { cache: "no-cache" }).then((response) => {
+      if (response && response.status === 200) {
+        const copy = response.clone();
+        return caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).then(() => response);
+      }
+      return response;
+    });
+    event.waitUntil(update.catch(() => {}));
     event.respondWith(
-      // no-cache: always ask the server whether the file changed (the phone's own HTTP cache
-      // would otherwise serve a stale copy for up to 10 minutes after an update).
-      fetch(event.request, { cache: "no-cache" })
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(event.request).then((r) => r || (isPage ? caches.match("./index.html") : Response.error())))
+      caches.match(event.request).then((cached) => cached ||
+        update.catch(() => (isPage ? caches.match("./index.html") : Response.error())))
     );
     return;
   }

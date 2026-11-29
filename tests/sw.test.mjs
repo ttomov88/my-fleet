@@ -14,6 +14,8 @@ const self = {
 const caches = {
   keys: async () => ["fleet-log-v1", "fleet-log-v8", "fast-track-v3", "poker-v2", vm.runInNewContext(code + ";CACHE_NAME", { self: { addEventListener() {} }, caches: {} })],
   delete: async (k) => { deleted.push(k); return true; },
+  match: async (req) => (String(req.url || req).endsWith("index.html") ? { cached: true } : undefined),
+  open: async () => ({ put: async () => {} }),
 };
 const calls = [];
 const fakeFetch = async (url, opts) => { calls.push({ url, body: opts && opts.body ? JSON.parse(opts.body) : null }); return { ok: true, json: async () => ({ ok: true }) }; };
@@ -43,6 +45,15 @@ await Promise.all(waits); waits = [];
 const call = calls.find(c => c.body && c.body.action === "snooze");
 ok(call && call.body.endpoint.includes("fcm") && call.body.auth === "secret" && call.body.events.join() === "e1,e2", "pressing it asks the server to snooze those events");
 ok(shown[shown.length - 1].body === "Отложено до 25.11.2026", "and confirms on the phone");
+
+// Opening the app: the saved copy is used straight away, the newest version is fetched alongside.
+{
+  let served = null; const before = calls.length; waits = [];
+  listeners.fetch({ request: { method: "GET", url: "https://ttomov88.github.io/my-fleet/index.html", mode: "navigate", destination: "document" },
+    respondWith: (p) => { served = p; }, waitUntil: (p) => waits.push(p) });
+  const r = await served; await Promise.all(waits);
+  ok(r && r.cached === true && calls.length === before + 1, "app opens from the phone's copy and updates in the background");
+}
 
 let responded = false;
 listeners.fetch({ request: { method: "GET", url: "https://lsyihonmzxpjnmiueqgp.supabase.co/rest/v1/fleets", mode: "cors", destination: "" }, respondWith: () => { responded = true; } });
