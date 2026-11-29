@@ -643,8 +643,13 @@ function updateAppbar() {
 window.addEventListener("scroll", () => appbarEl.classList.toggle("scrolled", window.scrollY > 48), { passive: true });
 
 let lastRenderDay = null;
+let lastScreen = null;
 function render() {
   lastRenderDay = localISO();
+  const screen = (state.activeVehicleId || "") + "|" + state.tab;
+  const moved = lastScreen !== null && screen !== lastScreen;   // first draw: no fade (comes straight after the splash)
+  lastScreen = screen;
+  document.getElementById("settingsPage").classList.remove("enter");
   const onVehicle = !!state.data.vehicles.find(v => v.id === state.activeVehicleId);
   const onSettings = !onVehicle && state.tab === "settings";
   mainEl.hidden = onSettings;
@@ -654,6 +659,8 @@ function render() {
   else renderVehicle();
   updateAppbar();
   updateTabbar(onVehicle);
+  const shown = onSettings ? document.getElementById("settingsPage") : mainEl.querySelector(".view");
+  if (shown) shown.classList.toggle("enter", moved);
 }
 
 /* ---------------- Bottom menu: Home / Upcoming / Settings ----------------
@@ -1635,6 +1642,7 @@ async function startAccount() {
 
 /* ---------------- Init ---------------- */
 applyLanguage();   // fills the page text and draws the first screen
+document.documentElement.classList.remove("booting");   // show it in one go
 restoreRootSentinel(); // root sentinel, so the first back press on the home page can be caught
 if (dataLoadProblem) showToast(t("data_unreadable"));
 // One-time cleanup of the removed photo/document feature: save the data without the old
