@@ -11,15 +11,28 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<style>
+  /* Painted before anything else loads: the same background as the phone's opening screen
+     (or the dark one), and the app stays hidden until its first screen is ready, so the
+     opening goes straight from the splash to the finished screen without flashes. */
+  html, body { background: #F2F3F7; margin: 0; }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]), html:not([data-theme="light"]) body { background: #000; } }
+  html[data-theme="dark"], html[data-theme="dark"] body { background: #000; }
+  html.booting #app, html.booting .tabbar { visibility: hidden; }
+</style>
 <script>
   // Theme before first paint, so there is no light flash in dark mode.
+  document.documentElement.classList.add("booting");
+  setTimeout(function () { document.documentElement.classList.remove("booting"); }, 3000);   // safety net
   try {
     var t = (JSON.parse(localStorage.getItem("fleetlog_settings_v1") || "{}").theme) || "auto";
     if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    var dark = t === "dark" || (t === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.getElementById("themeColor").setAttribute("content", dark ? "#000000" : "#F2F3F7");
   } catch (e) {}
 </script>
 <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/app.css?v=17" />
+<link rel="stylesheet" href="css/app.css?v=18" />
 </head>
 <body>
 <div id="app">
@@ -350,7 +363,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="vendor/supabase.js"></script>
-<script src="js/i18n.js?v=17"></script>
-<script src="js/app.js?v=17"></script>
+<script src="js/i18n.js?v=18"></script>
+<script src="js/app.js?v=18"></script>
 </body>
 </html>
