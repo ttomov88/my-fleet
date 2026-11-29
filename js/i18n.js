@@ -103,7 +103,7 @@ const I18N = {
     temp_pw_ready: p => `Temporary password for ${p.email}. Send it to them; they can change it in Settings.`,
     no_such_member: "No account with this email", not_admin: "Only the administrator can do this",
     today: "Today", clear: "Clear", weekdays: "Mo Tu We Th Fr Sa Su",
-    version: p => `Version ${p.v} · ${p.date}`,
+    version: p => `Version v${p.v}.${p.date}`,
     tab_home: "Home", tab_upcoming: "Upcoming", reg_date: "Registration date", date_ph: "dd/mm/yyyy",
     up_overdue: "Overdue", up_soon: "Due soon", up_later: "Later",
     up_empty: "No upcoming events. Add dates to your events to see them here."
@@ -211,7 +211,7 @@ const I18N = {
     temp_pw_ready: p => `Временна парола за ${p.email}. Изпратете му я – после може да я смени от Настройки.`,
     no_such_member: "Няма профил с този имейл", not_admin: "Само администраторът може да прави това",
     today: "Днес", clear: "Изчисти", weekdays: "Пн Вт Ср Чт Пт Сб Нд",
-    version: p => `Версия ${p.v} · ${p.date}`,
+    version: p => `Версия v${p.v}.${p.date}`,
     tab_home: "Начало", tab_upcoming: "Предстоящи", reg_date: "Дата на регистрация", date_ph: "дд.мм.гггг",
     up_overdue: "Просрочени", up_soon: "Скоро", up_later: "По-късно",
     up_empty: "Няма предстоящи събития. Добавете срокове към събитията, за да ги виждате тук."

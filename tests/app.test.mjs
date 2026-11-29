@@ -469,7 +469,7 @@ console.log("Version in Settings");
   await wait(20);
   await login(Vp, "new@x.com", "longenough"); await wait(50);
   $(Vp, "settingsBtn").click(); await wait(20);
-  ok(/^Версия .+ · \d{2}\.\d{2}\.\d{4}$/.test($(Vp, "appVersion").textContent), "Settings shows the version and release date", $(Vp, "appVersion").textContent);
+  ok(/^Версия v.+\.\d{2}\.\d{2}\.\d{4}$/.test($(Vp, "appVersion").textContent), "Settings shows the version and release date", $(Vp, "appVersion").textContent);
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

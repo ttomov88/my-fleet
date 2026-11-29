@@ -1418,7 +1418,7 @@ function appVersion() {
 }
 function refreshSettingsPage() {
   const build = document.documentElement.dataset.build || "";
-  document.getElementById("appVersion").textContent = t("version", { v: appVersion(), date: build ? numericDate(build) : "" });
+  document.getElementById("appVersion").textContent = t("version", { v: appVersion(), date: build ? `${build.slice(8, 10)}.${build.slice(5, 7)}.${build.slice(0, 4)}` : "" });   // v19.29.11.2026 in both languages
   notifToggle.checked = !!state.settings.notifications;
   document.querySelectorAll(".lead-select").forEach(sel => { sel.value = String(soonDays(sel.dataset.cat)); });
   updateAccountInfo();
