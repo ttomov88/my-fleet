@@ -136,7 +136,7 @@ svg { display: block; }
 
 main, .page { flex: 1; padding: 4px 16px calc(96px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; width: 100%; }
 main[hidden], .page[hidden] { display: none; }
-.page { animation: viewIn 0.22s ease-out; }
+.page.enter { animation: viewIn 0.22s ease-out; }
 .page .group { margin-bottom: 22px; }
 
 /* ---------- Bottom menu ---------- */
@@ -167,7 +167,8 @@ main[hidden], .page[hidden] { display: none; }
 .tab-badge[hidden] { display: none; }
 .upcoming-title { font-size: 13px; font-weight: 600; color: var(--text-2); margin: 0 6px 8px; }
 .upcoming-empty { text-align: center; color: var(--text-2); padding: 48px 24px; font-size: 15px; }
-.view { animation: viewIn 0.22s ease-out; }
+/* Fade in only when moving to another screen, not when the same screen is redrawn after a sync. */
+.view.enter { animation: viewIn 0.22s ease-out; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .page-title { font-size: 32px; font-weight: 700; letter-spacing: -0.6px; margin: 6px 4px 16px; }
